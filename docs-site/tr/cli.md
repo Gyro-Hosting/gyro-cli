@@ -276,6 +276,7 @@ gyro: Gyro Hosting hizmetlerini terminalden yönetin.
 | `gyro domain whois-profile delete` | Profili Silme | `DELETE /domains/whois-profiles/{pid}` |
 | `gyro domain whois-profile list` | Kayıtlı Profilleri Listeleme | `GET /domains/whois-profiles` |
 | `gyro domain whois-profile set` | Profili Güncelleme | `PUT /domains/whois-profiles/{pid}` |
+| `gyro external-ref get` | external_ref değeriyle hizmeti bul | `GET /cloud/external-refs/{ref}` |
 | `gyro firewall confirm` | Güvenlik duvarı denemesini kalıcı yap | `POST /cloud/servers/{id}/firewall/policy/confirm` |
 | `gyro firewall delete` | Güvenlik duvarı kurallarınızı kaldır | `DELETE /cloud/servers/{id}/firewall/policy` |
 | `gyro firewall get` | Ağ güvenlik duvarı politikası (kurallar, varsayılan kural, durum) | `GET /cloud/servers/{id}/firewall/policy` |
@@ -450,6 +451,9 @@ gyro: Gyro Hosting hizmetlerini terminalden yönetin.
 | `gyro service cancellation create` | İptal Talebi Açma | `POST /services/{id}/cancellation` |
 | `gyro service cancellation delete` | İptal Talebini Geri Çekme | `DELETE /services/{id}/cancellation` |
 | `gyro service dashboard get` | Panel Özetini Okuma | `GET /services/{id}/dashboard` |
+| `gyro service external_ref delete` | Bir hizmetin external_ref değerini sil | `DELETE /cloud/services/{id}/external_ref` |
+| `gyro service external_ref get` | Bir hizmetin external_ref değerini getir | `GET /cloud/services/{id}/external_ref` |
+| `gyro service external_ref set` | Bir hizmetin external_ref değerini ayarla | `PUT /cloud/services/{id}/external_ref` |
 | `gyro service get` | Hizmeti getir (yenileme, iptal, erişim bilgileri) | `GET /cloud/services/{id}` |
 | `gyro service invoice list` | Hizmetin Faturalarını Okuma | `GET /services/{id}/invoices` |
 | `gyro service label get` | Hizmetin takma adını ve etiketlerini getir | `GET /cloud/services/{id}/label` |

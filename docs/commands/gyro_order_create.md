@@ -6,7 +6,7 @@ Create order
 
 Create order
 
-Create order. Orders of the calling account. **Spends money / creates an invoice.** Money rules apply (AK-40): `"confirm": true` in the body, an `Idempotency-Key` header, account balance only (no stored card), daily limit of paid API operations per account (default 50, operator can override per account/reseller, resets 00:00 Europe/Istanbul); violations answer 422 with `[confirm_required]`, `[idempotency_key_required]`, `[balance_only]` or `[daily_limit]` in the message. Core WISECP client endpoint (Turkish reference: https://dev.wisecp.com/tr/musteri-olarak-siparis).
+Create order. Orders of the calling account. **Spends money / creates an invoice.** Money rules apply (AK-40): `"confirm": true` in the body, an `Idempotency-Key` header, account balance only (no stored card), daily limit of paid API operations per account (default 50, operator can override per account/reseller, resets 00:00 Europe/Istanbul); violations answer 422 with `[confirm_required]`, `[idempotency_key_required]`, `[balance_only]` or `[daily_limit]` in the message. Core WISECP client endpoint (Turkish reference: https://dev.wisecp.com/tr/musteri-olarak-siparis). <!-- 2.48.0 order refs -->**external_ref (2.48.0):** every line must have `quantity` 1 when you send `external_ref` (otherwise 422 `external_ref_unsupported`, details.field = quantity, and no order is created). With N lines use `{n}` in the reference (replaced with 1..N) or `-1`..`-N` is appended. After the order the references are written only when the new services match the lines one to one (same product, same order; domain services of the order are skipped). The answer adds `external_refs` (service_id + external_ref), `external_ref` (the first one) and `external_ref_status`: `assigned` (all lines), `partial` or `unassigned` (set the missing ones with PUT /cloud/services/{id}/external_ref). Not available with X-Account-Id (422 external_ref_unsupported).
 
 API: POST /orders (operationId coreCreateOrder, scope Orders/CreateOrder)
 
@@ -26,6 +26,7 @@ gyro order create [flags]
       --data string                    request body as JSON, @file or @- (stdin)
       --domain string                  Satırın alan adı ekseni. Seçim, ad, alt alan adı kökü ve lisans alanlarını taşır. (JSON)
       --dry-run                        show the price quote / request without changing anything
+      --external-ref string            Your own unique reference for the new service(s) (unique per account, case-sensitive; with quantity > 1 use {n} or -1..-N is appended; 409 external_ref_exists when used)
   -h, --help                           help for create
       --idempotency-key string         idempotency key (automatic for money operations)
       --items string                   items[]Sipariş satırları. Birden yirmiye kadar.

@@ -21,6 +21,7 @@ gyro s3 create [flags]
       --data string               istek gövdesi JSON, @dosya ya da @- (stdin)
       --dry-run                   hiçbir şeyi değiştirmeden teklifi / isteği göster
       --end-customer-id int       reseller main key: assign to this end-customer
+      --external-ref string       Yeni hizmet(ler) için kendi benzersiz referansınız (hesap içinde benzersiz, büyük/küçük harf duyarlı; quantity > 1 için {n} kullanın ya da -1..-N sona eklenir; kullanımdaysa 409 external_ref_exists)
       --extra-traffic string      bu takvim ayı için tek seferlik trafik paketi (1tb|5tb)
   -h, --help                      help for create
       --idempotency-key string    tekrar güvenliği anahtarı (para işlemlerinde otomatik)

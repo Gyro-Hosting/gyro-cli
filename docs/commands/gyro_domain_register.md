@@ -6,7 +6,7 @@ Register domain
 
 Register domain
 
-Register domain. Domain operations run against the registrar module of the domain. **Spends money / creates an invoice.** Money rules apply (AK-40): `"confirm": true` in the body, an `Idempotency-Key` header, account balance only (no stored card), daily limit of paid API operations per account (default 50, operator can override per account/reseller, resets 00:00 Europe/Istanbul); violations answer 422 with `[confirm_required]`, `[idempotency_key_required]`, `[balance_only]` or `[daily_limit]` in the message. Core WISECP client endpoint (Turkish reference: https://dev.wisecp.com/tr/alan-adi-edinme).
+Register domain. Domain operations run against the registrar module of the domain. **Spends money / creates an invoice.** Money rules apply (AK-40): `"confirm": true` in the body, an `Idempotency-Key` header, account balance only (no stored card), daily limit of paid API operations per account (default 50, operator can override per account/reseller, resets 00:00 Europe/Istanbul); violations answer 422 with `[confirm_required]`, `[idempotency_key_required]`, `[balance_only]` or `[daily_limit]` in the message. Core WISECP client endpoint (Turkish reference: https://dev.wisecp.com/tr/alan-adi-edinme). <!-- 2.48.0 order refs -->**external_ref (2.48.0):** the new domain service gets the reference; the answer adds `external_refs`, `external_ref` and `external_ref_status` (assigned | unassigned).
 
 API: POST /domains/register (operationId coreRegisterDomain, scope Domains/RegisterDomain)
 
@@ -27,6 +27,7 @@ gyro domain register [flags]
       --data string              request body as JSON, @file or @- (stdin)
       --domain string            Tam alan adı.
       --dry-run                  show the price quote / request without changing anything
+      --external-ref string      Your own unique reference for the new service(s) (unique per account, case-sensitive; with quantity > 1 use {n} or -1..-N is appended; 409 external_ref_exists when used)
   -h, --help                     help for register
       --idempotency-key string   idempotency key (automatic for money operations)
       --method string            method

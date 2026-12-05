@@ -6,7 +6,7 @@ Alan Adı Kaydetme
 
 Alan Adı Kaydetme
 
-**Para harcar / fatura oluşturur.** Para kuralları (AK-40): gövdede `"confirm": true`, `Idempotency-Key` başlığı, yalnız bakiye (kayıtlı kart yok), hesap başına günlük ücretli işlem sınırı (varsayılan 50, hesap/bayi bazında değiştirilebilir, 00:00 TR'de sıfırlanır). Yeni bir alan adı sipariş eder ve tahsil eder. — bakiye ya da kayıtlı kart
+**Para harcar / fatura oluşturur.** Para kuralları (AK-40): gövdede `"confirm": true`, `Idempotency-Key` başlığı, yalnız bakiye (kayıtlı kart yok), hesap başına günlük ücretli işlem sınırı (varsayılan 50, hesap/bayi bazında değiştirilebilir, 00:00 TR'de sıfırlanır). Yeni bir alan adı sipariş eder ve tahsil eder. — bakiye ya da kayıtlı kart <!-- 2.48.0 order refs -->**external_ref (2.48.0):** yeni alan adı hizmeti referansı alır; yanıta `external_refs`, `external_ref` ve `external_ref_status` (assigned | unassigned) eklenir.
 
 API: POST /domains/register (operationId coreRegisterDomain, scope Domains/RegisterDomain)
 
@@ -27,6 +27,7 @@ gyro domain register [flags]
       --data string              istek gövdesi JSON, @dosya ya da @- (stdin)
       --domain string            Tam alan adı.
       --dry-run                  hiçbir şeyi değiştirmeden teklifi / isteği göster
+      --external-ref string      Yeni hizmet(ler) için kendi benzersiz referansınız (hesap içinde benzersiz, büyük/küçük harf duyarlı; quantity > 1 için {n} kullanın ya da -1..-N sona eklenir; kullanımdaysa 409 external_ref_exists)
   -h, --help                     help for register
       --idempotency-key string   tekrar güvenliği anahtarı (para işlemlerinde otomatik)
       --method string            method

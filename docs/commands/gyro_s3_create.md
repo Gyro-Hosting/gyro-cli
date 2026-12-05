@@ -21,6 +21,7 @@ gyro s3 create [flags]
       --data string               request body as JSON, @file or @- (stdin)
       --dry-run                   show the price quote / request without changing anything
       --end-customer-id int       reseller main key: assign to this end-customer
+      --external-ref string       Your own unique reference for the new service(s) (unique per account, case-sensitive; with quantity > 1 use {n} or -1..-N is appended; 409 external_ref_exists when used)
       --extra-traffic string      one-time traffic pack for this calendar month (1tb|5tb)
   -h, --help                      help for create
       --idempotency-key string    idempotency key (automatic for money operations)

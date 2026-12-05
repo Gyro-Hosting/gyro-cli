@@ -19,6 +19,7 @@ gyro container create [flags]
 ```
       --data string              request body as JSON, @file or @- (stdin)
       --dry-run                  show the price quote / request without changing anything
+      --external-ref string      Your own unique reference for the new service(s) (unique per account, case-sensitive; with quantity > 1 use {n} or -1..-N is appended; 409 external_ref_exists when used)
   -h, --help                     help for create
       --idempotency-key string   idempotency key (automatic for money operations)
       --name string              name (nickname); {n} = number in a batch

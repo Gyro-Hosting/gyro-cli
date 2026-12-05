@@ -21,6 +21,7 @@ gyro lb create [flags]
       --data string                    istek gövdesi JSON, @dosya ya da @- (stdin)
       --dry-run                        hiçbir şeyi değiştirmeden teklifi / isteği göster
       --end-customer-id int            end_customer_id
+      --external-ref string            Yeni hizmet(ler) için kendi benzersiz referansınız (hesap içinde benzersiz, büyük/küçük harf duyarlı; quantity > 1 için {n} kullanın ya da -1..-N sona eklenir; kullanımdaysa 409 external_ref_exists)
   -h, --help                           help for create
       --idempotency-key string         tekrar güvenliği anahtarı (para işlemlerinde otomatik)
       --product-id int                 product_id

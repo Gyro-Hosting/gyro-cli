@@ -17,6 +17,7 @@ gyro service list [flags]
 ```
       --all                         tüm sayfaları getir
       --customer-id int             Reseller main key only
+      --external-ref string         Yalnız bu external_ref değerine sahip kaynak (büyük/küçük harf duyarlı).
   -h, --help                        help for list
       --limit int                   sayfa başına kayıt (en çok 100)
       --page int                    sayfa numarası (default 1)

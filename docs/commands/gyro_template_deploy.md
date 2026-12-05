@@ -20,6 +20,7 @@ gyro template deploy <ID> [flags]
       --cycle string                   Period of the first invoice, only for Turkey VDS plans: monthly (default), semiannually, annually or biennially (the periods the plan offers). Ignored for Gyro Cloud Istanbul plans; an invalid value = 422 cycle_invalid with the allowed cycles list.
       --data string                    request body as JSON, @file or @- (stdin)
       --dry-run                        show the price quote / request without changing anything
+      --external-ref string            Your own unique reference for the new service(s) (unique per account, case-sensitive; with quantity > 1 use {n} or -1..-N is appended; 409 external_ref_exists when used)
   -h, --help                           help for deploy
       --hostname string                hostname
       --idempotency-key string         idempotency key (automatic for money operations)

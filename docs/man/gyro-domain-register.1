@@ -13,7 +13,7 @@ gyro-domain-register - Register domain
 Register domain
 
 .PP
-Register domain. Domain operations run against the registrar module of the domain. \fBSpends money / creates an invoice.\fP Money rules apply (AK-40): \fB"confirm": true\fR in the body, an \fBIdempotency-Key\fR header, account balance only (no stored card), daily limit of paid API operations per account (default 50, operator can override per account/reseller, resets 00:00 Europe/Istanbul); violations answer 422 with \fB[confirm_required]\fR, \fB[idempotency_key_required]\fR, \fB[balance_only]\fR or \fB[daily_limit]\fR in the message. Core WISECP client endpoint (Turkish reference: https://dev.wisecp.com/tr/alan-adi-edinme).
+Register domain. Domain operations run against the registrar module of the domain. \fBSpends money / creates an invoice.\fP Money rules apply (AK-40): \fB"confirm": true\fR in the body, an \fBIdempotency-Key\fR header, account balance only (no stored card), daily limit of paid API operations per account (default 50, operator can override per account/reseller, resets 00:00 Europe/Istanbul); violations answer 422 with \fB[confirm_required]\fR, \fB[idempotency_key_required]\fR, \fB[balance_only]\fR or \fB[daily_limit]\fR in the message. Core WISECP client endpoint (Turkish reference: https://dev.wisecp.com/tr/alan-adi-edinme). \fBexternal_ref (2.48.0):\fP the new domain service gets the reference; the answer adds \fBexternal_refs\fR, \fBexternal_ref\fR and \fBexternal_ref_status\fR (assigned | unassigned).
 
 .PP
 API: POST /domains/register (operationId coreRegisterDomain, scope Domains/RegisterDomain)
@@ -58,6 +58,10 @@ API: POST /domains/register (operationId coreRegisterDomain, scope Domains/Regis
 .PP
 \fB--dry-run\fP[=false]
 	show the price quote / request without changing anything
+
+.PP
+\fB--external-ref\fP=""
+	Your own unique reference for the new service(s) (unique per account, case-sensitive; with quantity > 1 use {n} or -1..-N is appended; 409 external_ref_exists when used)
 
 .PP
 \fB-h\fP, \fB--help\fP[=false]

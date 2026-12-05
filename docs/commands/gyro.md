@@ -5,7 +5,7 @@ Gyro Hosting command-line interface
 ### Synopsis
 
 gyro manages your Gyro Hosting services from the terminal: cloud servers, SSH keys, invoices,
-balance and everything else the Gyro Public API offers (API spec 2.47.0).
+balance and everything else the Gyro Public API offers (API spec 2.48.0).
 
 Get started:
   gyro auth login                # sign in with the browser (or: gyro configure to paste an API key)
@@ -55,6 +55,7 @@ Account limits (gyro limits) are raised with a support ticket: gyro ticket creat
 * [gyro dedicated](gyro_dedicated.md)	 - Dedicated servers
 * [gyro dns](gyro_dns.md)	 - DNS records of your domains
 * [gyro domain](gyro_domain.md)	 - Domains: search, register, transfer, nameservers, DNS, WHOIS
+* [gyro external-ref](gyro_external-ref.md)	 - Find the service by its external_ref
 * [gyro firewall](gyro_firewall.md)	 - Network firewall policy (rules, default action, status)
 * [gyro image](gyro_image.md)	 - Operating system images
 * [gyro invoice](gyro_invoice.md)	 - Invoices

@@ -36,6 +36,7 @@ gyro service [flags]
 * [gyro service addon](gyro_service_addon.md)	 - Hizmetin ek hizmetleri
 * [gyro service cancellation](gyro_service_cancellation.md)	 - İptal Talebi Açma
 * [gyro service dashboard](gyro_service_dashboard.md)	 - Panel Özetini Okuma
+* [gyro service external_ref](gyro_service_external_ref.md)	 - Bir hizmetin external_ref değerini getir
 * [gyro service get](gyro_service_get.md)	 - Hizmeti getir (yenileme, iptal, erişim bilgileri)
 * [gyro service invoice](gyro_service_invoice.md)	 - Hizmetin Faturalarını Okuma
 * [gyro service label](gyro_service_label.md)	 - Hizmetin takma adını ve etiketlerini getir

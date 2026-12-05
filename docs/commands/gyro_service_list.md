@@ -17,6 +17,7 @@ gyro service list [flags]
 ```
       --all                         fetch every page
       --customer-id int             Reseller main key only
+      --external-ref string         Only the resource with this exact external_ref (case-sensitive).
   -h, --help                        help for list
       --limit int                   items per page (max 100)
       --page int                    page number (default 1)

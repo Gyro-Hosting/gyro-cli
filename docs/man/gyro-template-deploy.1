@@ -32,6 +32,10 @@ API: POST /cloud/templates/{id}/servers (operationId createServerFromTemplate, s
 	show the price quote / request without changing anything
 
 .PP
+\fB--external-ref\fP=""
+	Your own unique reference for the new service(s) (unique per account, case-sensitive; with quantity > 1 use {n} or -1..-N is appended; 409 external_ref_exists when used)
+
+.PP
 \fB-h\fP, \fB--help\fP[=false]
 	help for deploy
 

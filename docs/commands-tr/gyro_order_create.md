@@ -6,7 +6,7 @@ Sipariş Verme
 
 Sipariş Verme
 
-**Para harcar / fatura oluşturur.** Para kuralları (AK-40): gövdede `"confirm": true`, `Idempotency-Key` başlığı, yalnız bakiye (kayıtlı kart yok), hesap başına günlük ücretli işlem sınırı (varsayılan 50, hesap/bayi bazında değiştirilebilir, 00:00 TR'de sıfırlanır). Siparişi verir ve aynı çağrıda tahsil eder. — bakiye ya da kayıtlı kart
+**Para harcar / fatura oluşturur.** Para kuralları (AK-40): gövdede `"confirm": true`, `Idempotency-Key` başlığı, yalnız bakiye (kayıtlı kart yok), hesap başına günlük ücretli işlem sınırı (varsayılan 50, hesap/bayi bazında değiştirilebilir, 00:00 TR'de sıfırlanır). Siparişi verir ve aynı çağrıda tahsil eder. — bakiye ya da kayıtlı kart <!-- 2.48.0 order refs -->**external_ref (2.48.0):** `external_ref` gönderdiğinizde her kalemin `quantity` değeri 1 olmalıdır (değilse 422 `external_ref_unsupported`, details.field = quantity; sipariş oluşmaz). N kalemde referansa `{n}` koyun (1..N ile değişir) ya da sona `-1`..`-N` eklenir. Siparişten sonra referanslar yalnız yeni hizmetler kalemlerle birebir eşleşirse yazılır (aynı ürün, aynı sıra; siparişin alan adı hizmetleri atlanır). Yanıta `external_refs` (service_id + external_ref), `external_ref` (ilki) ve `external_ref_status` eklenir: `assigned` (tüm kalemler), `partial` ya da `unassigned` (eksikleri PUT /cloud/services/{id}/external_ref ile tamamlayın). X-Account-Id ile kullanılamaz (422 external_ref_unsupported).
 
 API: POST /orders (operationId coreCreateOrder, scope Orders/CreateOrder)
 
@@ -26,6 +26,7 @@ gyro order create [flags]
       --data string                    istek gövdesi JSON, @dosya ya da @- (stdin)
       --domain string                  Satırın alan adı ekseni. Seçim, ad, alt alan adı kökü ve lisans alanlarını taşır. (JSON)
       --dry-run                        hiçbir şeyi değiştirmeden teklifi / isteği göster
+      --external-ref string            Yeni hizmet(ler) için kendi benzersiz referansınız (hesap içinde benzersiz, büyük/küçük harf duyarlı; quantity > 1 için {n} kullanın ya da -1..-N sona eklenir; kullanımdaysa 409 external_ref_exists)
   -h, --help                           help for create
       --idempotency-key string         tekrar güvenliği anahtarı (para işlemlerinde otomatik)
       --items string                   items[]Sipariş satırları. Birden yirmiye kadar.

@@ -36,6 +36,7 @@ gyro service [flags]
 * [gyro service addon](gyro_service_addon.md)	 - Add-ons the service holds
 * [gyro service cancellation](gyro_service_cancellation.md)	 - Create cancellation (path: {id})
 * [gyro service dashboard](gyro_service_dashboard.md)	 - Get service dashboard (path: {id})
+* [gyro service external_ref](gyro_service_external_ref.md)	 - Get the external_ref of a service
 * [gyro service get](gyro_service_get.md)	 - Get a service (renewal, cancellation, access details)
 * [gyro service invoice](gyro_service_invoice.md)	 - List service invoices (path: {id})
 * [gyro service label](gyro_service_label.md)	 - Get the nickname and tags of a service

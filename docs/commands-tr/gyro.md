@@ -5,7 +5,7 @@ Gyro Hosting komut satırı aracı
 ### Synopsis
 
 gyro, Gyro Hosting hizmetlerinizi terminalden yönetir: bulut sunucular, SSH anahtarları, faturalar,
-bakiye ve Gyro Public API'nin sunduğu her şey (API sürümü 2.47.0).
+bakiye ve Gyro Public API'nin sunduğu her şey (API sürümü 2.48.0).
 
 Başlarken:
   gyro auth login                # tarayıcıyla giriş (ya da: anahtar yapıştırmak için gyro configure)
@@ -55,6 +55,7 @@ Hesap sınırları (gyro limits) destek talebiyle artırılır: gyro ticket crea
 * [gyro dedicated](gyro_dedicated.md)	 - Fiziksel sunucular
 * [gyro dns](gyro_dns.md)	 - Alan adlarınızın DNS kayıtları
 * [gyro domain](gyro_domain.md)	 - Alan adları: sorgu, kayıt, transfer, ad sunucuları, DNS, WHOIS
+* [gyro external-ref](gyro_external-ref.md)	 - external_ref değeriyle hizmeti bul
 * [gyro firewall](gyro_firewall.md)	 - Ağ güvenlik duvarı politikası (kurallar, varsayılan kural, durum)
 * [gyro image](gyro_image.md)	 - İşletim sistemi imajları
 * [gyro invoice](gyro_invoice.md)	 - Faturalar

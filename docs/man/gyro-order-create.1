@@ -13,7 +13,7 @@ gyro-order-create - Create order
 Create order
 
 .PP
-Create order. Orders of the calling account. \fBSpends money / creates an invoice.\fP Money rules apply (AK-40): \fB"confirm": true\fR in the body, an \fBIdempotency-Key\fR header, account balance only (no stored card), daily limit of paid API operations per account (default 50, operator can override per account/reseller, resets 00:00 Europe/Istanbul); violations answer 422 with \fB[confirm_required]\fR, \fB[idempotency_key_required]\fR, \fB[balance_only]\fR or \fB[daily_limit]\fR in the message. Core WISECP client endpoint (Turkish reference: https://dev.wisecp.com/tr/musteri-olarak-siparis).
+Create order. Orders of the calling account. \fBSpends money / creates an invoice.\fP Money rules apply (AK-40): \fB"confirm": true\fR in the body, an \fBIdempotency-Key\fR header, account balance only (no stored card), daily limit of paid API operations per account (default 50, operator can override per account/reseller, resets 00:00 Europe/Istanbul); violations answer 422 with \fB[confirm_required]\fR, \fB[idempotency_key_required]\fR, \fB[balance_only]\fR or \fB[daily_limit]\fR in the message. Core WISECP client endpoint (Turkish reference: https://dev.wisecp.com/tr/musteri-olarak-siparis). \fBexternal_ref (2.48.0):\fP every line must have \fBquantity\fR 1 when you send \fBexternal_ref\fR (otherwise 422 \fBexternal_ref_unsupported\fR, details.field = quantity, and no order is created). With N lines use \fB{n}\fR in the reference (replaced with 1..N) or \fB-1\fR\&..\fB-N\fR is appended. After the order the references are written only when the new services match the lines one to one (same product, same order; domain services of the order are skipped). The answer adds \fBexternal_refs\fR (service_id + external_ref), \fBexternal_ref\fR (the first one) and \fBexternal_ref_status\fR: \fBassigned\fR (all lines), \fBpartial\fR or \fBunassigned\fR (set the missing ones with PUT /cloud/services/{id}/external_ref). Not available with X-Account-Id (422 external_ref_unsupported).
 
 .PP
 API: POST /orders (operationId coreCreateOrder, scope Orders/CreateOrder)
@@ -54,6 +54,10 @@ API: POST /orders (operationId coreCreateOrder, scope Orders/CreateOrder)
 .PP
 \fB--dry-run\fP[=false]
 	show the price quote / request without changing anything
+
+.PP
+\fB--external-ref\fP=""
+	Your own unique reference for the new service(s) (unique per account, case-sensitive; with quantity > 1 use {n} or -1..-N is appended; 409 external_ref_exists when used)
 
 .PP
 \fB-h\fP, \fB--help\fP[=false]

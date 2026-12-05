@@ -17,7 +17,8 @@ gyro vpc list [flags]
 ### Options
 
 ```
-  -h, --help   help for list
+      --external-ref string   Yalnız bu external_ref değerine sahip kaynak (büyük/küçük harf duyarlı).
+  -h, --help                  help for list
 ```
 
 ### Options inherited from parent commands

@@ -276,6 +276,7 @@ gyro: manage Gyro Hosting services from your terminal.
 | `gyro domain whois-profile delete` | Delete whois profile (path: {pid}) | `DELETE /domains/whois-profiles/{pid}` |
 | `gyro domain whois-profile list` | List whois profiles | `GET /domains/whois-profiles` |
 | `gyro domain whois-profile set` | Update whois profile (path: {pid}) | `PUT /domains/whois-profiles/{pid}` |
+| `gyro external-ref get` | Find the service by its external_ref | `GET /cloud/external-refs/{ref}` |
 | `gyro firewall confirm` | Make the running firewall trial permanent | `POST /cloud/servers/{id}/firewall/policy/confirm` |
 | `gyro firewall delete` | Remove your firewall rules | `DELETE /cloud/servers/{id}/firewall/policy` |
 | `gyro firewall get` | Network firewall policy (rules, default action, status) | `GET /cloud/servers/{id}/firewall/policy` |
@@ -450,6 +451,9 @@ gyro: manage Gyro Hosting services from your terminal.
 | `gyro service cancellation create` | Create cancellation (path: {id}) | `POST /services/{id}/cancellation` |
 | `gyro service cancellation delete` | Revoke cancellation (path: {id}) | `DELETE /services/{id}/cancellation` |
 | `gyro service dashboard get` | Get service dashboard (path: {id}) | `GET /services/{id}/dashboard` |
+| `gyro service external_ref delete` | Delete the external_ref of a service | `DELETE /cloud/services/{id}/external_ref` |
+| `gyro service external_ref get` | Get the external_ref of a service | `GET /cloud/services/{id}/external_ref` |
+| `gyro service external_ref set` | Set the external_ref of a service | `PUT /cloud/services/{id}/external_ref` |
 | `gyro service get` | Get a service (renewal, cancellation, access details) | `GET /cloud/services/{id}` |
 | `gyro service invoice list` | List service invoices (path: {id}) | `GET /services/{id}/invoices` |
 | `gyro service label get` | Get the nickname and tags of a service | `GET /cloud/services/{id}/label` |
