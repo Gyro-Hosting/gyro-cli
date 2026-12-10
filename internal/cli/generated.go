@@ -456,6 +456,15 @@ func runGenerated(a *App, cmd *cobra.Command, op *spec.Op, o *genOpts, args []st
 	if err != nil {
 		return err
 	}
+	// IS-20261207-06: external-ref get with "." / ".." or a ':' reference (see external_ref.go)
+	if op.ID == opFindByExternalRef && len(args) == 1 {
+		if externalRefDot(args[0]) {
+			return externalRefDotErr()
+		}
+		if externalRefViaList(args[0]) {
+			return a.externalRefByList(ctx, c, op, args[0])
+		}
+	}
 	// path
 	path := op.Path
 	ai := 0
