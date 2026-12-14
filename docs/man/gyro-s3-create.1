@@ -37,7 +37,7 @@ API: POST /cloud/storage (operationId createStorageServices, scope cloud_order)
 
 .PP
 \fB--external-ref\fP=""
-	Your own unique reference for the new service(s) (unique per account, case-sensitive; with quantity > 1 use {n} or -1..-N is appended; 409 external_ref_exists when used)
+	Your own unique reference for the new service(s) (unique per account, case-sensitive; with quantity > 1 use {n} or -1..-N is appended; 409 external_ref_exists when used; "." and ".." are not allowed)
 
 .PP
 \fB--extra-traffic\fP=""

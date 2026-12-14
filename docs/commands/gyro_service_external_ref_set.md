@@ -19,7 +19,7 @@ gyro service external_ref set <ID> [flags]
 ```
       --data string              request body as JSON, @file or @- (stdin)
       --dry-run                  show the price quote / request without changing anything
-      --external-ref string      Your own unique reference for the new service(s) (unique per account, case-sensitive; with quantity > 1 use {n} or -1..-N is appended; 409 external_ref_exists when used)
+      --external-ref string      Your own unique reference for the new service(s) (unique per account, case-sensitive; with quantity > 1 use {n} or -1..-N is appended; 409 external_ref_exists when used; "." and ".." are not allowed)
   -h, --help                     help for set
       --idempotency-key string   idempotency key (automatic for money operations)
       --set stringArray          extra body field key=value (repeatable)

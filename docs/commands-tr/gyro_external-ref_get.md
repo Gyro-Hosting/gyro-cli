@@ -6,7 +6,7 @@ external_ref değeriyle hizmeti bul
 
 external_ref değeriyle hizmeti bul
 
-Bu tam external_ref değerine sahip hizmeti döndürür (büyük/küçük harf duyarlı). 404 external_ref_not_found; 422 invalid_external_ref.
+Bu tam external_ref değerine sahip hizmeti döndürür (büyük/küçük harf duyarlı). 404 external_ref_not_found; 422 invalid_external_ref. `:` içeren referans bu yolda kullanılamaz (istek API'ye ulaşmaz): böyle bir referans için GET /cloud/services?external_ref=<ref> (URL kodlu) kullanın.
 
 API: GET /cloud/external-refs/{ref} (operationId findByExternalRef, scope services_read)
 

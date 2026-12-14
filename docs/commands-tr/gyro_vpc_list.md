@@ -17,7 +17,7 @@ gyro vpc list [flags]
 ### Options
 
 ```
-      --external-ref string   Yalnız bu external_ref değerine sahip kaynak (büyük/küçük harf duyarlı).
+      --external-ref string   Yalnız bu external_ref değerine sahip kaynak (büyük/küçük harf duyarlı). ":" içeren referansı bu süzgeçle (URL kodlu) arayın.
   -h, --help                  help for list
 ```
 

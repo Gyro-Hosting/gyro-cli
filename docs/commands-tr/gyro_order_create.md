@@ -26,7 +26,7 @@ gyro order create [flags]
       --data string                    istek gövdesi JSON, @dosya ya da @- (stdin)
       --domain string                  Satırın alan adı ekseni. Seçim, ad, alt alan adı kökü ve lisans alanlarını taşır. (JSON)
       --dry-run                        hiçbir şeyi değiştirmeden teklifi / isteği göster
-      --external-ref string            Yeni hizmet(ler) için kendi benzersiz referansınız (hesap içinde benzersiz, büyük/küçük harf duyarlı; quantity > 1 için {n} kullanın ya da -1..-N sona eklenir; kullanımdaysa 409 external_ref_exists)
+      --external-ref string            Yeni hizmet(ler) için kendi benzersiz referansınız (hesap içinde benzersiz, büyük/küçük harf duyarlı; quantity > 1 için {n} kullanın ya da -1..-N sona eklenir; kullanımdaysa 409 external_ref_exists; "." ve ".." kullanılamaz)
   -h, --help                           help for create
       --idempotency-key string         tekrar güvenliği anahtarı (para işlemlerinde otomatik)
       --items string                   items[]Sipariş satırları. Birden yirmiye kadar.

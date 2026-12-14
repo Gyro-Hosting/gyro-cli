@@ -6,7 +6,7 @@ Find the service by its external_ref
 
 Find the service by its external_ref
 
-Returns the service that has this exact external_ref value (case-sensitive). 404 external_ref_not_found; 422 invalid_external_ref.
+Returns the service that has this exact external_ref value (case-sensitive). 404 external_ref_not_found; 422 invalid_external_ref. A reference that contains `:` cannot be used on this path (the request does not reach the API): use GET /cloud/services?external_ref=<ref> (URL-encoded) for it.
 
 API: GET /cloud/external-refs/{ref} (operationId findByExternalRef, scope services_read)
 

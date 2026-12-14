@@ -13,7 +13,7 @@ gyro-external-ref-get - Find the service by its external_ref
 Find the service by its external_ref
 
 .PP
-Returns the service that has this exact external_ref value (case-sensitive). 404 external_ref_not_found; 422 invalid_external_ref.
+Returns the service that has this exact external_ref value (case-sensitive). 404 external_ref_not_found; 422 invalid_external_ref. A reference that contains \fB:\fR cannot be used on this path (the request does not reach the API): use GET /cloud/services?external_ref= (URL-encoded) for it.
 
 .PP
 API: GET /cloud/external-refs/{ref} (operationId findByExternalRef, scope services_read)

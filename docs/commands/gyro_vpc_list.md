@@ -17,7 +17,7 @@ gyro vpc list [flags]
 ### Options
 
 ```
-      --external-ref string   Only the resource with this exact external_ref (case-sensitive).
+      --external-ref string   Only the resource with this exact external_ref (case-sensitive). Use this filter (URL-encoded) for a reference that contains ":".
   -h, --help                  help for list
 ```
 
