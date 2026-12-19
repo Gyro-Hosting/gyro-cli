@@ -6,7 +6,7 @@ connect (GyroDepolama)
 
 connect (GyroDepolama)
 
-Genel köprünün kısayolu: araç `connect`. Gövde alanları aracın kendi alanlarıdır.
+Genel köprünün kısayolu: araç `connect`. Gövde alanları aracın kendi alanlarıdır. Beyaz etiketli bayi hesaplarında: `endpoint` `https://tr1.s3-tr.com` (Korumalı Depolama: `https://tr1-k.s3-tr.com`), bölge `tr-ist-1`, yalnız path-style, `vhost_url` boş; statik siteler `<etiket>.web.s3-tr.com` / `<etiket>.kweb.s3-tr.com` kullanır.
 
 API: GET /cloud/storage/{id}/connect (operationId typed_get_storage__id__connect, scope services_read)
 

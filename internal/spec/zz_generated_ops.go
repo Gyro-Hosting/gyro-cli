@@ -3,7 +3,7 @@
 package spec
 
 // APIVersion is info.version of the spec this table was generated from.
-const APIVersion = "2.49.0"
+const APIVersion = "2.49.1"
 
 // Ops lists every API operation.
 var Ops = []Op{
@@ -4702,7 +4702,7 @@ var Ops = []Op{
 	},
 	{ID: "typed_get_storage__id__connect", Method: "GET", Path: "/cloud/storage/{id}/connect", Tag: "Object storage",
 		Summary: "GET connect (GyroDepolama)", SummaryTR: "connect (GyroDepolama)",
-		Desc: "Typed shortcut of the generic bridge: tool `connect`. Body fields are the tool's own fields.", DescTR: "Genel köprünün kısayolu: araç `connect`. Gövde alanları aracın kendi alanlarıdır.",
+		Desc: "Typed shortcut of the generic bridge: tool `connect`. Body fields are the tool's own fields. White-label reseller accounts: `endpoint` is `https://tr1.s3-tr.com` (Protected Storage: `https://tr1-k.s3-tr.com`), region `tr-ist-1`, path-style only, `vhost_url` empty; static websites use `<label>.web.s3-tr.com` / `<label>.kweb.s3-tr.com`.", DescTR: "Genel köprünün kısayolu: araç `connect`. Gövde alanları aracın kendi alanlarıdır. Beyaz etiketli bayi hesaplarında: `endpoint` `https://tr1.s3-tr.com` (Korumalı Depolama: `https://tr1-k.s3-tr.com`), bölge `tr-ist-1`, yalnız path-style, `vhost_url` boş; statik siteler `<etiket>.web.s3-tr.com` / `<etiket>.kweb.s3-tr.com` kullanır.",
 		Scope: "services_read", Command: []string{"storage", "connect", "get"},
 		HasBody: false, BodyRequired: false, ListResponse: false, Paginated: false, Confirm: false, Money: false, Hidden: false,
 		Params: []Param{

@@ -6,7 +6,7 @@ GET connect (GyroDepolama)
 
 GET connect (GyroDepolama)
 
-Typed shortcut of the generic bridge: tool `connect`. Body fields are the tool's own fields.
+Typed shortcut of the generic bridge: tool `connect`. Body fields are the tool's own fields. White-label reseller accounts: `endpoint` is `https://tr1.s3-tr.com` (Protected Storage: `https://tr1-k.s3-tr.com`), region `tr-ist-1`, path-style only, `vhost_url` empty; static websites use `<label>.web.s3-tr.com` / `<label>.kweb.s3-tr.com`.
 
 API: GET /cloud/storage/{id}/connect (operationId typed_get_storage__id__connect, scope services_read)
 
